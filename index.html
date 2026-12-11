@@ -66,6 +66,15 @@ li:first-child{border-top:0}
 footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:32px}
 [hidden]{display:none!important}
 input[type=file]{display:none}
+
+/* ---- Publicidad ---- */
+.ad{margin:26px auto 0;text-align:center}
+.ad small{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ad-banner{width:100%;max-width:468px;margin:0 auto;overflow:hidden}
+.ad-banner .inner{width:468px;height:60px;transform-origin:top left}
+.ad-native{max-width:760px;margin:0 auto}
+.sponsor{display:block;max-width:520px;margin:22px auto 0;padding:12px 16px;border:1px dashed var(--border);border-radius:14px;text-align:center;font-size:.85rem;color:var(--muted);text-decoration:none}
+.sponsor b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -150,6 +159,34 @@ input[type=file]{display:none}
       <div id="histCard" hidden style="margin-top:18px"><strong>Historial</strong><ul id="hist"></ul></div>
     </div>
   </section>
+
+  <!-- ===== PUBLICIDAD (Adsterra) ===== -->
+  <div class="ad">
+    <small>Publicidad</small>
+    <div class="ad-banner" id="adBanner"><div class="inner" id="adInner">
+      <script>
+        atOptions = {
+          'key' : '370086df7c8a0a085d899f2d920902fe',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/370086df7c8a0a085d899f2d920902fe"></script>
+    </div></div>
+  </div>
+
+  <div class="ad ad-native">
+    <small>Publicidad</small>
+    <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bd7f9c0306865c604b76ef92b04d1565"></script>
+    <div id="container-bd7f9c0306865c604b76ef92b04d1565"></div>
+  </div>
+
+  <a class="sponsor" href="https://araplhn.org/4/7f512312f852ac618029ccc518283e8e" target="_blank" rel="sponsored noopener noreferrer">
+    <b>Enlace patrocinado</b> · Descubre ofertas recomendadas
+  </a>
+  <!-- ===== FIN PUBLICIDAD ===== -->
 
   <footer>Todo funciona en tu navegador. No se envía ni se guarda ningún dato en servidores.</footer>
 </div>
@@ -335,5 +372,21 @@ document.querySelector('.seg').onclick = e => { const b = e.target.closest('butt
 
 setTpl('url');
 </script>
+<script>
+/* Ajusta el banner de 468x60 al ancho de pantallas pequeñas */
+(function(){
+  var w=document.getElementById('adBanner'), i=document.getElementById('adInner');
+  function fit(){ var k=Math.min(1,w.clientWidth/468); i.style.transform='scale('+k+')'; w.style.height=(60*k)+'px'; }
+  fit(); addEventListener('resize',fit);
+})();
+</script>
+
+<!-- Social Bar (Adsterra) -->
+<script data-cfasync="false" src="https://bauval.org/14/46b377a39a01b9c4b0a518e9f73d87dc"></script>
+
+<!-- Popunder (Adsterra) DESACTIVADO a propósito: abre pestañas nuevas y puede cortar la cámara del escáner.
+     Para activarlo, quita los marcadores de comentario de la línea siguiente.
+<script data-cfasync="false" src="https://abscloud.org/1/4227f5942089958591cc336ba6a3884d"></script>
+-->
 </body>
 </html>
